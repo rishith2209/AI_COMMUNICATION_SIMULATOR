@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Mode — AI Communication Simulator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🧠</div>
+        <div class="logo-text">AI Comm Sim<small>Language Practice</small></div>
+      </div>
+      <nav class="sidebar-nav">
+        <span class="nav-section-title">Main</span>
+        <a href="dashboard.html" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+        <span class="nav-section-title">Practice</span>
+        <a href="chat.html" class="nav-link"><span class="nav-icon">💬</span> Text Chat</a>
+        <a href="movie.html" class="nav-link active"><span class="nav-icon">🎬</span> Movie Mode</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">User</div>
+          <div class="user-rank" id="sidebar-user-rank">🌱 Seeds</div>
+        </div>
+        <button class="btn-logout" onclick="logout()" title="Logout">⬛</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <span class="topbar-title">🎬 Movie Mode</span>
+        <span class="badge badge-emerald">+5 XP / evaluation</span>
+      </header>
+
+      <div class="page-content" style="padding:20px">
+        <div class="movie-layout">
+
+          <!-- Scenes Panel -->
+          <div class="scenes-panel">
+            <div class="scenes-panel-header">🎬 Select a Scene</div>
+            <div class="scenes-list" id="scenes-list">
+              <div class="empty-state"><div class="empty-icon">🎬</div><p>Loading scenes…</p></div>
+            </div>
+          </div>
+
+          <!-- Movie Main -->
+          <div class="movie-main" id="movie-main">
+
+            <!-- Placeholder when no scene selected -->
+            <div id="no-scene-placeholder" class="card" style="text-align:center;padding:48px 24px">
+              <div style="font-size:3rem;margin-bottom:16px;opacity:0.5">🎬</div>
+              <h3 style="margin-bottom:8px">Select a Scene</h3>
+              <p style="font-size:0.88rem">Choose a movie scene from the list on the left to begin practicing.</p>
+            </div>
+
+            <!-- Scene Panel (shown when scene is selected) -->
+            <div id="scene-panel" class="movie-scene-card hidden">
+              <h3 id="scene-title-display">Scene Title</h3>
+              <div class="scene-meta">
+                <span class="badge badge-teal" id="scene-genre">Drama</span>
+              </div>
+              <p style="font-size:0.85rem;color:var(--text-secondary);margin:10px 0 14px;line-height:1.5" id="scene-desc-display"></p>
+
+              <!-- Script Preview -->
+              <div style="margin-bottom:16px">
+                <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:8px">Script Preview</div>
+                <div class="script-lines" id="script-preview"></div>
+              </div>
+
+              <!-- Role Selection -->
+              <div class="role-select-row">
+                <div class="form-group">
+                  <label class="form-label" for="user-role">Your Character</label>
+                  <select id="user-role" class="form-select"></select>
+                </div>
+                <button id="start-scene-btn" class="btn btn-primary" style="margin-bottom:1px">
+                  🎬 Start Practice
+                </button>
+              </div>
+            </div>
+
+            <!-- Practice Area (shown when practice is active) -->
+            <div id="practice-area" class="practice-card hidden">
+              <h4>🎙️ Your Turn</h4>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px" id="ai-line-display"></div>
+              <div style="font-size:0.78rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em" id="your-line-label">Your line:</div>
+              <div class="expected-line" id="expected-line-display"></div>
+
+              <div class="form-group" style="margin-bottom:12px">
+                <label class="form-label" for="movie-input">Type your line</label>
+                <textarea id="movie-input" class="form-textarea" rows="2"
+                  placeholder="Type the line as you would say it…"></textarea>
+              </div>
+
+              <div style="display:flex;gap:10px">
+                <button id="evaluate-btn" class="btn btn-primary">
+                  ✅ Evaluate Line
+                </button>
+                <button id="next-line-btn" class="btn btn-secondary hidden">
+                  ➡️ Next Line
+                </button>
+              </div>
+
+              <!-- Evaluation Result -->
+              <div id="eval-result" class="eval-result"></div>
+            </div>
+
+          </div><!-- end movie-main -->
+        </div><!-- end movie-layout -->
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/movie.js"></script>
+</body>
+</html>

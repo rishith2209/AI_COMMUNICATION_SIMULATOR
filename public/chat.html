@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat — AI Communication Simulator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+  <div class="chat-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🧠</div>
+        <div class="logo-text">AI Comm Sim<small>Language Practice</small></div>
+      </div>
+      <nav class="sidebar-nav">
+        <span class="nav-section-title">Main</span>
+        <a href="dashboard.html" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+        <span class="nav-section-title">Practice</span>
+        <a href="chat.html" class="nav-link active"><span class="nav-icon">💬</span> Text Chat</a>
+
+      </nav>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">User</div>
+          <div class="user-rank" id="sidebar-user-rank">🌱 Seeds</div>
+        </div>
+        <button class="btn-logout" onclick="logout()" title="Logout">⬛</button>
+      </div>
+    </aside>
+
+    <!-- Chat Main -->
+    <div class="chat-main">
+      <header class="chat-header">
+        <div class="ai-info">
+          <div class="ai-avatar">🤖<span class="ai-dot"></span></div>
+          <div>
+            <div class="ai-name">AI Language Tutor</div>
+            <div class="ai-status">Powered by Ollama · Online</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap: 8px;">
+          <button id="rp-toggle-btn" class="btn btn-secondary btn-sm">🎭 Roleplay</button>
+          <button id="movie-toggle-btn" class="btn btn-secondary btn-sm">🎬 Movie</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('messages-wrap').innerHTML='';appendWelcome();">
+            🔄 Clear
+          </button>
+        </div>
+      </header>
+
+      <!-- Roleplay Setup Panel -->
+      <div id="rp-panel" class="rp-panel hidden">
+        <div class="rp-panel-inner">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="rp-role-sel">Role</label>
+              <select id="rp-role-sel" class="form-select">
+                <option value="girlfriend">Girlfriend</option>
+                <option value="boyfriend">Boyfriend</option>
+                <option value="doctor">Doctor</option>
+                <option value="boss">Boss</option>
+                <option value="stranger">Stranger</option>
+                <option value="interviewer">Interviewer</option>
+                <option value="friend">Friend</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rp-tone-sel">Tone</label>
+              <select id="rp-tone-sel" class="form-select">
+                <option value="friendly">Friendly</option>
+                <option value="angry">Angry</option>
+                <option value="caring">Caring</option>
+                <option value="romantic">Romantic</option>
+                <option value="strict">Strict</option>
+                <option value="playful">Playful</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:14px">
+            <label class="form-label" for="rp-scenario-input">Scenario</label>
+            <textarea id="rp-scenario-input" class="form-textarea" rows="2" placeholder="e.g. I am 30 minutes late to our date..."></textarea>
+          </div>
+          <button id="start-rp-btn" class="btn btn-primary" style="margin-top:16px;">🎬 Start Roleplay</button>
+        </div>
+      </div>
+
+      <!-- Movie Setup Panel -->
+      <div id="movie-panel" class="rp-panel hidden">
+        <div class="rp-panel-inner">
+          <div class="form-row">
+            <div class="form-group" style="flex:2;">
+              <label class="form-label" for="movie-scene-sel">Scene Descriptor</label>
+              <select id="movie-scene-sel" class="form-select">
+                <option value="A courtroom confrontation">Courtroom Confrontation</option>
+                <option value="A romantic moment on a sinking ship">Sinking Ship Romance</option>
+                <option value="A police interrogation room">Police Interrogation</option>
+                <option value="A warrior confronting an emperor">Gladiator Confrontation</option>
+                <option value="A tense hostage negotiation">Hostage Negotiation</option>
+                <option value="Two astronauts stranded in space">Space Survival</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="movie-role-sel">Your Role</label>
+              <select id="movie-role-sel" class="form-select">
+                <option value="Hero">Hero / Protagonist</option>
+                <option value="Villain">Villain / Antagonist</option>
+                <option value="Supporting Character">Supporting Character</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="movie-mode-sel">Practice Mode</label>
+              <select id="movie-mode-sel" class="form-select">
+                <option value="Guided">Guided (Props Lines)</option>
+                <option value="Acting">Acting (Free Flow)</option>
+              </select>
+            </div>
+          </div>
+          <button id="start-movie-btn" class="btn btn-primary" style="margin-top:16px;">🎬 Start Scene</button>
+        </div>
+      </div>
+
+      <!-- Active Roleplay Banner -->
+      <div id="rp-active-banner" class="rp-active-banner hidden">
+        <div class="rp-banner-info">
+          <span class="active-dot"></span> 🎭 Roleplay: <strong id="rp-banner-role"></strong> | <span id="rp-banner-scene"></span>
+        </div>
+        <button id="exit-rp-btn" class="btn-logout" title="Exit Roleplay">❌ Exit</button>
+      </div>
+
+      <!-- Active Movie Banner -->
+      <div id="movie-active-banner" class="rp-active-banner hidden">
+        <div class="rp-banner-info">
+          <span class="active-dot" style="background:var(--accent-amber);box-shadow:0 0 8px var(--accent-amber)"></span> 
+          🎬 Movie: <strong id="movie-banner-scene"></strong> | Role: <span id="movie-banner-role"></span>
+        </div>
+        <button id="exit-movie-btn" class="btn-logout" title="Exit Movie Mode">❌ Exit</button>
+      </div>
+
+      <div class="messages-wrap" id="messages-wrap"></div>
+
+      <div class="chat-input-bar">
+        <div class="input-row">
+          <textarea id="chat-input" class="msg-input" rows="1" placeholder="Type a message… (Enter to send, Shift+Enter for new line)"></textarea>
+          <button id="mic-btn" class="mic-btn" title="Speak message">🎙️</button>
+          <button id="send-btn" class="send-btn" disabled title="Send message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div style="margin-top:8px;font-size:0.72rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+          <span id="voice-status"></span>
+          <span>+1 XP per message · Responses powered by local AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — AI Communication Simulator</title>
+  <meta name="description" content="Login to AI Communication Simulator — practice language skills with AI." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="auth-card animate-scale">
+      <div class="auth-header">
+        <div class="auth-logo">🧠</div>
+        <h1>Welcome Back</h1>
+        <p>Sign in to continue your language journey</p>
+      </div>
+
+      <div id="login-error" class="auth-error"></div>
+
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input id="email" type="email" class="form-input" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-field">
+            <input id="password" type="password" class="form-input" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" class="pwd-toggle" onclick="togglePassword('password', this)" title="Show/hide password">👁️</button>
+          </div>
+        </div>
+        <button id="login-btn" type="submit" class="btn btn-primary btn-full btn-lg auth-submit">
+          Sign In
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="register.html">Create one free</a>
+      </div>
+
+      <div class="auth-features">
+        <span class="auth-feature-chip">💬 Text Chat</span>
+        <span class="auth-feature-chip">🎭 Roleplay</span>
+        <span class="auth-feature-chip">🎬 Movie Mode</span>
+        <span class="auth-feature-chip">🏆 XP System</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

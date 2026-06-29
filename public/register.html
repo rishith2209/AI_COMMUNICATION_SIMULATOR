@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — AI Communication Simulator</title>
+  <meta name="description" content="Create your free account on AI Communication Simulator." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="auth-card animate-scale" style="max-width:480px">
+      <div class="auth-header">
+        <div class="auth-logo">🚀</div>
+        <h1>Create Account</h1>
+        <p>Start your language learning journey today</p>
+      </div>
+
+      <div id="register-error" class="auth-error"></div>
+
+      <form id="register-form" class="auth-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name</label>
+            <input id="name" type="text" class="form-input" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <input id="username" type="text" class="form-input" placeholder="@username" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input id="email" type="email" class="form-input" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-field">
+              <input id="password" type="password" class="form-input" placeholder="Min. 6 characters" required autocomplete="new-password" />
+              <button type="button" class="pwd-toggle" onclick="togglePassword('password', this)" title="Show/hide password">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirm-password">Confirm</label>
+            <div class="password-field">
+              <input id="confirm-password" type="password" class="form-input" placeholder="Repeat password" required autocomplete="new-password" />
+              <button type="button" class="pwd-toggle" onclick="togglePassword('confirm-password', this)" title="Show/hide password">👁️</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="language">Learning Language</label>
+            <select id="language" class="form-select">
+              <option value="English">English</option>
+              <option value="Spanish">Spanish</option>
+              <option value="French">French</option>
+              <option value="German">German</option>
+              <option value="Japanese">Japanese</option>
+              <option value="Mandarin">Mandarin</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Portuguese">Portuguese</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="level">Your Level</label>
+            <select id="level" class="form-select">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="register-btn" type="submit" class="btn btn-primary btn-full btn-lg auth-submit">
+          Create Free Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="index.html">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

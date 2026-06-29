@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AI Communication Simulator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🧠</div>
+        <div class="logo-text">AI Comm Sim<small>Language Practice</small></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-title">Main</span>
+        <a href="dashboard.html" class="nav-link active" id="nav-dashboard">
+          <span class="nav-icon">🏠</span> Dashboard
+        </a>
+        <span class="nav-section-title">Practice</span>
+        <a href="chat.html" class="nav-link" id="nav-chat">
+          <span class="nav-icon">💬</span> Text Chat
+        </a>
+
+
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Loading…</div>
+          <div class="user-rank" id="sidebar-user-rank">🌱 Seeds</div>
+        </div>
+        <button class="btn-logout" onclick="logout()" title="Logout">⬛</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <span class="topbar-title" id="greeting">Good day! 👋</span>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="badge badge-primary" id="topbar-xp">0 XP</span>
+        </div>
+      </header>
+
+      <div class="page-content">
+
+        <!-- Stats Row -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-value" id="stat-xp">—</div>
+            <div class="stat-label">Total XP</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-value" id="stat-rank" style="font-size:1.1rem">—</div>
+            <div class="stat-label">Current Rank</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💬</div>
+            <div class="stat-value" id="stat-convs">—</div>
+            <div class="stat-label">Conversations</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value" id="stat-streak">—</div>
+            <div class="stat-label">Daily Streak</div>
+          </div>
+        </div>
+
+        <!-- XP Progress -->
+        <div class="xp-card">
+          <div class="xp-top">
+            <div>
+              <div class="xp-rank-name" id="xp-rank-name">🌱 Seeds</div>
+              <div class="xp-next-rank" id="xp-next-rank">Next: 🌿 Sprout</div>
+            </div>
+            <div class="xp-numbers">
+              <span class="xp-current" id="xp-current">0 XP</span>
+              <span class="xp-total" id="xp-next-amt">/ 50 XP</span>
+            </div>
+          </div>
+          <div class="xp-bar-container">
+            <div class="xp-bar-fill" id="xp-bar-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="features-section">
+          <div class="section-header">
+            <h2>Practice Modes</h2>
+            <p>Choose how you want to practice today</p>
+          </div>
+          <div class="features-grid">
+            <a href="chat.html" class="feature-card">
+              <div class="feature-icon chat-icon">💬</div>
+              <div>
+                <div class="feature-name">Text Chat</div>
+                <div class="feature-desc">Have natural conversations with your AI tutor. Practice grammar, vocabulary, and everyday language in real-time.</div>
+              </div>
+              <div class="feature-footer">
+                <span class="feature-xp badge badge-primary">+1 XP / message</span>
+                <span class="feature-arrow">→</span>
+              </div>
+            </a>
+
+
+          </div>
+        </div>
+
+        <!-- Recent Conversations -->
+        <div class="conversations-section">
+          <div class="section-header" style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h2>Recent Activity</h2>
+              <p>Your latest practice sessions</p>
+            </div>
+          </div>
+          <div class="conv-list" id="conv-list">
+            <div class="empty-state"><div class="empty-icon">💬</div><p>Loading conversations…</p></div>
+          </div>
+        </div>
+
+        <!-- Progress Tracking Section -->
+        <div class="progress-section" id="progress-section">
+          <div class="section-header">
+            <h2>📊 Progress Tracker</h2>
+            <p>Your communication scores over time</p>
+          </div>
+
+          <!-- Insight card -->
+          <div class="progress-insight" id="progress-insight">
+            <span id="insight-text">Loading your progress…</span>
+          </div>
+
+          <!-- Average score stat cards -->
+          <div class="score-stats-grid" id="score-stats-grid">
+            <div class="score-stat-card">
+              <div class="score-stat-value" id="avg-overall">—</div>
+              <div class="score-stat-label">Overall</div>
+            </div>
+            <div class="score-stat-card">
+              <div class="score-stat-value" id="avg-grammar">—</div>
+              <div class="score-stat-label">Grammar</div>
+            </div>
+            <div class="score-stat-card">
+              <div class="score-stat-value" id="avg-clarity">—</div>
+              <div class="score-stat-label">Clarity</div>
+            </div>
+            <div class="score-stat-card">
+              <div class="score-stat-value" id="avg-tone">—</div>
+              <div class="score-stat-label">Tone</div>
+            </div>
+          </div>
+
+          <!-- SVG Line Chart -->
+          <div class="chart-wrap">
+            <div class="chart-title">Overall Score — Last 20 messages</div>
+            <svg id="score-chart" viewBox="0 0 600 120" preserveAspectRatio="none" class="score-svg"></svg>
+            <div class="chart-labels" id="chart-labels"></div>
+          </div>
+        </div>
+
+      </div><!-- end page-content -->
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

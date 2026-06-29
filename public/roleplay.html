@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roleplay — AI Communication Simulator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+  <div class="chat-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🧠</div>
+        <div class="logo-text">AI Comm Sim<small>Language Practice</small></div>
+      </div>
+      <nav class="sidebar-nav">
+        <span class="nav-section-title">Main</span>
+        <a href="dashboard.html" class="nav-link"><span class="nav-icon">🏠</span> Dashboard</a>
+        <span class="nav-section-title">Practice</span>
+        <a href="chat.html" class="nav-link"><span class="nav-icon">💬</span> Text Chat</a>
+        <a href="roleplay.html" class="nav-link active"><span class="nav-icon">🎭</span> Roleplay</a>
+        <a href="movie.html" class="nav-link"><span class="nav-icon">🎬</span> Movie Mode</a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">User</div>
+          <div class="user-rank" id="sidebar-user-rank">🌱 Seeds</div>
+        </div>
+        <button class="btn-logout" onclick="logout()" title="Logout">⬛</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="chat-main">
+      <header class="chat-header">
+        <div class="ai-info">
+          <div class="ai-avatar">🎭<span class="ai-dot"></span></div>
+          <div>
+            <div class="ai-name">Roleplay AI</div>
+            <div class="ai-status">Dynamic scenario practice · +3 XP per reply</div>
+          </div>
+        </div>
+        <button id="new-scenario-btn" class="btn btn-secondary btn-sm">🔄 New Scenario</button>
+      </header>
+
+      <div style="flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px">
+
+        <!-- Scenario Setup Box -->
+        <div id="scenario-box" class="scenario-box">
+          <h3>🎭 Set Your Scenario</h3>
+          <p>Describe the roleplay situation. The AI will take on the character and respond in context. Use it to practice job interviews, customer service, social scenarios, and more.</p>
+
+          <!-- Quick Scenario Chips -->
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+            <button class="btn btn-secondary btn-sm scenario-chip"
+              data-scenario="Act as my strict job interviewer for a software developer position at Google.">
+              💼 Job Interview
+            </button>
+            <button class="btn btn-secondary btn-sm scenario-chip"
+              data-scenario="You are an angry customer at a restaurant and I am the manager. Complain about slow service.">
+              😤 Angry Customer
+            </button>
+            <button class="btn btn-secondary btn-sm scenario-chip"
+              data-scenario="Be my English teacher and correct my grammar mistakes while having a friendly conversation.">
+              📚 English Teacher
+            </button>
+            <button class="btn btn-secondary btn-sm scenario-chip"
+              data-scenario="You are a friendly doctor and I am a nervous patient describing my symptoms.">
+              🏥 Doctor Visit
+            </button>
+            <button class="btn btn-secondary btn-sm scenario-chip"
+              data-scenario="Act as a hotel receptionist and I am checking in for the first time.">
+              🏨 Hotel Check-in
+            </button>
+          </div>
+
+          <div class="form-group" style="margin-bottom:16px">
+            <label class="form-label" for="scenario-input">Your Scenario</label>
+            <textarea id="scenario-input" class="form-textarea" rows="3"
+              placeholder="e.g. Act as my strict boss. I missed an important project deadline..."></textarea>
+          </div>
+          <button id="start-btn" class="btn btn-primary">🎬 Start Roleplay</button>
+        </div>
+
+        <!-- Active Scenario Bar -->
+        <div id="active-bar" class="scenario-active-bar hidden">
+          <span class="active-dot"></span>
+          <span>Scenario: <strong id="active-scenario-text"></strong></span>
+        </div>
+
+        <!-- Messages -->
+        <div id="rp-messages" style="display:flex;flex-direction:column;gap:14px"></div>
+      </div>
+
+      <!-- Input Area -->
+      <div id="rp-input-area" class="chat-input-bar hidden">
+        <div class="input-row">
+          <textarea id="rp-input" class="msg-input" rows="1"
+            placeholder="Reply in character… (Enter to send)"></textarea>
+          <button id="rp-send-btn" class="send-btn" title="Send reply">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div style="margin-top:8px;font-size:0.72rem;color:var(--text-muted);text-align:center">
+          +3 XP per roleplay exchange · Emotion detection active
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/roleplay.js"></script>
+</body>
+</html>
